@@ -332,35 +332,29 @@ Initial commit — Life Sciences GenAI Journey Power BI Dashboard
 - Added Excel data sources — GenAI_Ideas and BPM_Processes
 - Added README with full documentation
 
-feat: Add custom hexagon pharma value chain visual with 
-colored shapes, arrows, count labels, and progress bars
-
-feat: Add bookmark-based one-click drill navigation from 
-
-Page 1 hexagons to Process Detail page
 
 
 
-feat: Add conditional formatting on Status and Business 
+!!!!!!!!!  Reconcillation Tracker  !!!!!!!!!
 
-Value columns with color-coded badge styling
+employee-leave-management/
+│
+├── PowerApp/
+│   └── LeaveRequestApp.msapp        # Exported Power App file
+│
+├── PowerAutomate/
+│   └── LeaveApprovalFlow.zip        # Exported Power Automate flow
+│
+├── PowerBI/
+│   └── LeaveDashboard.pbix          # Power BI dashboard file
+│
+├── Screenshots/
+│   ├── powerapp-form.png
+│   ├── approval-workflow.png
+│   └── powerbi-dashboard.png
+│
+└── README.md
 
 
 
-feat: Add dynamic DAX insight cards showing pipeline health,
 
-AI technology diversity, business value, and sub-process focus
-
-
-
-style: Apply custom JSON theme, adjust card formatting, 
-
-fix alignment, and finalize leadership-ready layout
-
-
-
-powerbi  dax  life-sciences  pharma  genai  
-
-dashboard  data-visualization  executive-reporting  
-
-business-intelligence  accenture  power-bi-desktop
