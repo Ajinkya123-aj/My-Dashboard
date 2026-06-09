@@ -337,24 +337,101 @@ Initial commit — Life Sciences GenAI Journey Power BI Dashboard
 
 !!!!!!!!!  Reconcillation Tracker  !!!!!!!!!
 
+ Employee Leave Management System
+
+An end-to-end Leave Management solution built on the Microsoft Power Platform — enabling employees to submit leave requests through a custom Power App, routed through intelligent approval workflows, and visualized via real-time Power BI dashboards.
+
+
+📌 Table of Contents
+
+Overview
+Tech Stack
+Features
+System Architecture
+Dashboard Preview
+Repository Structure
+Getting Started
+Author
+
+
+📖 Overview
+Managing employee leave manually is time-consuming and error-prone. This project automates the entire leave request lifecycle — from submission to approval to reporting — using Microsoft Power Platform tools.
+Employees submit requests via a custom Power App form, which triggers an AI-driven Power Automate workflow that routes approvals to the right People Lead or Manager. All data is stored in SharePoint and visualized through a Power BI dashboard for HR teams to monitor leave trends and availability in real time.
+
+🛠️ Tech Stack
+ToolPurposePower AppsCustom employee-facing leave request formSharePointBackend data storage for all leave recordsPower AutomateMulti-step automated approval workflowPower BIReal-time HR reporting & leave analyticsMicrosoft 365Platform & identity management
+
+✨ Features
+📱 Power App Form
+
+Custom-built leave request form replacing traditional SharePoint forms entirely
+Clean, user-friendly interface accessible from desktop and mobile
+Dropdown selections for leave type (Sick, Casual, Annual, etc.)
+Date pickers with automatic duration calculation
+Connected directly to SharePoint as the backend data source
+
+⚙️ Power Automate Workflow
+
+Multi-step approval workflow triggered automatically on form submission
+AI-driven routing to the correct People Lead or Manager based on employee data
+Conditional logic handling both approval and rejection scenarios
+Automated email notifications sent to employees and managers at every stage
+Status updates reflected back to SharePoint in real time
+
+📊 Power BI Dashboard
+
+Real-time HR reporting dashboard connected to SharePoint data
+Visual analytics for leave trends, patterns, and usage by department
+Headcount availability tracking for team planning
+Approval status monitoring (Pending / Approved / Rejected)
+Filter by date range, department, leave type, and employee
+
+!!! System Architecture !!!
+
+Employee
+   │
+   ▼
+[Power App Form]
+   │  Submits leave request
+   ▼
+[SharePoint List]
+   │  Triggers workflow
+   ▼
+[Power Automate Flow]
+   │
+   ├──► AI Routing → People Lead / Manager
+   │
+   ├──► Approved ──► Email Notification → Employee
+   │                       │
+   │               SharePoint Updated (Approved)
+   │
+   └──► Rejected ──► Email Notification → Employee
+                           │
+                   SharePoint Updated (Rejected)
+                           │
+                           ▼
+                    [Power BI Dashboard]
+                  Real-time HR Analytics & Reporting
+
+!!! Repository Structure !!!
 employee-leave-management/
 │
+├── README.md                          ← Project documentation
+│
 ├── PowerApp/
-│   └── LeaveRequestApp.msapp        # Exported Power App file
+│   └── LeaveRequestApp.msapp          ← Exported Power App file
 │
 ├── PowerAutomate/
-│   └── LeaveApprovalFlow.zip        # Exported Power Automate flow
+│   └── LeaveApprovalFlow.zip          ← Exported Power Automate flow
 │
 ├── PowerBI/
-│   └── LeaveDashboard.pbix          # Power BI dashboard file
+│   └── LeaveDashboard.pbix            ← Power BI dashboard file
 │
-├── Screenshots/
-│   ├── powerapp-form.png
-│   ├── approval-workflow.png
-│   └── powerbi-dashboard.png
-│
-└── README.md
+└── Screenshots/
+    ├── powerapp-form.png
+    ├── approval-workflow.png
+    └── powerbi-dashboard.png
 
-
+   
 
 
