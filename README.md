@@ -432,6 +432,133 @@ employee-leave-management/
     ├── approval-workflow.png
     └── powerbi-dashboard.png
 
-   
+
+!!!!!!  PDS_Delivery_Governance_Form  !!!!!!
+
+# PDS Delivery Governance - PowerApps Form
+
+## Overview
+PowerApps canvas form for PDS Delivery Governance data entry. 
+Submissions are stored in SharePoint list.
+
+## Prerequisites
+- Microsoft PowerApps license
+- SharePoint Online access
+- Access to MRL/MMDQ SharePoint site
+
+## SharePoint Lists Required
+1. PDS_Delivery_Governance (main list)
+2. Resource List (for Application Lead and VT Owner lookup)
+
+## SharePoint List Columns
+
+| Column Name | Type |
+|---|---|
+| Overall_Value_Team | Choice |
+| Value_Team | Choice |
+| Product_Line | Choice |
+| Product | Choice |
+| Project_Name | Choice |
+| Status | Choice |
+| Scrum_Master | Single line of text |
+| Application_Lead_Offshore | Lookup (Resource List - EID) |
+| VT_Owner | Lookup (Resource List - EID) |
+| Project_Type | Choice |
+| DoD_DoR_LastUpdated | Date |
+| Release_Plan_Available | Choice |
+| Release_Frequency | Choice |
+| Estimation_Technique | Choice |
+| Delivery_Throughput_Trend | Choice |
+| Demo_Frequency | Choice |
+| Demo_Technique | Choice |
+| Work_Readiness | Choice |
+| Execution_Cadence_Stability | Choice |
+| Delivery_Predictability | Choice |
+| Work_Measurement_Maturity | Choice |
+| Scope_Change_Handling | Choice |
+| Scope_Risk | Single line of text |
+| Delivery_Health | Single line of text |
+| Comments | Multiple lines of text |
+
+## How to Import
+
+### Step 1 - Import PowerApps Package
+1. Go to make.powerapps.com
+2. Click Import canvas app
+3. Upload the .zip file
+4. Click Import
+
+### Step 2 - Update Data Connections
+1. Open imported app
+2. Go to Data panel
+3. Remove existing SharePoint connection
+4. Add new SharePoint connection
+5. Connect to your SharePoint site
+6. Select PDS_Delivery_Governance list
+7. Select Resource List
+
+### Step 3 - Update Control Names
+If control names are different after import:
+1. Check all DataCardValue names
+2. Update OnSelect formula with correct names
+3. Save and Publish
+
+## Key Formulas
+
+### Save Button OnSelect
+Handles:
+- Creating new SharePoint record
+- Auto-calculating Scope_Risk
+- Auto-calculating Delivery_Health
+- Saving Application_Lead_Offshore lookup
+- Saving VT_Owner lookup
+
+### Scope_Risk Calculation
+- High = Unmanaged (no trade-offs)
+- Medium = Managed (with trade-offs)
+- Low = Absent
+
+### Delivery_Health Calculation
+- Risk Potential = Insufficient work OR Unpredictable delivery
+- Healthy = Sufficient work AND Stable cadence AND Consistent delivery
+- Caution Required = Everything else
+
+## Form Settings
+- DefaultMode = FormMode.New
+- OnVisible = NewForm(EditForm1)
+- Auto-resets after submission
+
+## Support
+For issues contact the PowerApps admin
+
+# SharePoint Setup Guide
+
+## Step 1 - Create Main List
+1. Go to SharePoint site
+2. Create new list called PDS_Delivery_Governance
+3. Add all columns as per README
+
+## Step 2 - Create Resource List
+1. Create list called Resource List
+2. Add EID column as Single line of text
+3. Add all employee EIDs
+
+## Step 3 - Configure Lookup Columns
+1. Application_Lead_Offshore
+   - Type: Lookup
+   - Source: Resource List
+   - Column: EID
+
+2. VT_Owner
+   - Type: Lookup
+   - Source: Resource List
+   - Column: EID
+
+## Step 4 - Link PowerApps Form
+1. Go to PDS_Delivery_Governance list
+2. Click Integrate
+3. Click Power Apps
+4. Click Customize forms
+5. Import the PowerApps package
 
 
